@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Bhagya Sewwandi - Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ========== Reset & Base ========== */
+* { box-sizing: border-box; margin:0; padding:0; }
+html { scroll-behavior: smooth; }
+html,body { height:100%; }
+
+body {
+font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+background:#ffffff;
+color:#0f1724;
+line-height:1.5;
+padding-top:76px;
+-webkit-font-smoothing:antialiased;
+-moz-osx-font-smoothing:grayscale;
+}
+
+main{
+scroll-margin-top:90px;
+}
+
+:root{
+--primary:#0a4cff;
+--muted:#6b7280;
+--card:#f4f7ff;
+--glass: rgba(10,76,255,0.06);
+--radius:12px;
+}
+
+/* ========== Header ========== */
+.header {
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:18px 28px;
+background: #ffffff;
+border-bottom: 1px solid rgba(0,0,0,0.08);
+box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:1000;
+border-bottom: 1px solid rgba(10,76,255,0.04);
+}
+
+.brand {
+font-family:'Poppins', sans-serif;
+font-weight:700;
+color:var(--primary);
+font-size:22px;
+}
+
+.nav {
+display:flex;
+align-items:center;
+gap:22px;
+}
+
+.nav a {
+text-decoration:none;
+color:inherit;
+font-weight:500;
+padding:8px 10px;
+border-radius:8px;
+transition:all .18s;
+}
+
+.nav a:hover, .nav a.active {
+  background: var(--glass);
+  color: var(--primary);
+}
+
+.menu-btn { display:none; cursor:pointer; font-size:20px; padding:6px; background:none; border:none; }
+
+/* ========== Container ========== */
+.container {
+max-width:1120px;
+margin:0 auto;
+padding:20px 20px;
+margin-top: 10px;
+}
+
+.container:first-of-type {
+  margin-top: 0;
+}
+
+
+/* ========== HERO ========== */
+.hero {
+display:flex;
+gap:30px;
+align-items:center;
+justify-content:space-between;
+padding:40px 0;
+}
+
+.hero-left {
+max-width:56%;
+}
+
+.hero--no-image .hero-left { max-width:100%; }
+
+.hero h1 {
+font-family:'Poppins', sans-serif;
+font-size:38px;
+margin-bottom:8px;
+}
+
+.hero h1 .name { color:var(--primary); }
+
+.hero p.lead {
+color:var(--muted);
+margin-top:8px;
+font-size:16px;
+}
+
+.hero-cta { margin-top:20px; display:flex; gap:12px; }
+
+.btn {
+padding:11px 18px;
+border-radius:10px;
+text-decoration:none;
+font-weight:600;
+font-size:14px;
+}
+
+.btn-primary { background:var(--primary); color:white; }
+
+.btn-outline {
+border:2px solid var(--primary);
+color:var(--primary);
+background:transparent;
+}
+
+.hero-subtitle {
+font-size: 18px;
+font-weight: 600;
+margin: 10px 0;
+color: #000000;
+}
+
+.skills-page .skills-section:last-child {
+  margin-bottom: 0;
+}
+
+
+
+/* ========== Project Grid ========== */
+.project-grid {
+display:grid;
+grid-template-columns:repeat(3, 1fr);
+gap:22px;
+}
+
+.project {
+background:white;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 10px 30px rgba(10,76,255,0.12);
+transition:transform .25s ease, box-shadow .25s ease;
+display:flex;
+flex-direction:column;
+}
+
+.project:hover {
+transform:translateY(-6px);
+box-shadow:0 18px 40px rgba(10,76,255,0.18);
+}
+
+.project .thumb {
+width:100%;
+height:160px;
+overflow:hidden;
+}
+
+.project .thumb img {
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.project .body { padding:14px; flex:1; display:flex; flex-direction:column; }
+
+.project h3 { margin-bottom:6px; font-size:18px; }
+
+.project p { color:var(--muted); font-size:14px; flex:1; }
+
+/* ========== SLIDER ========== */
+.slider-container {
+position: relative;
+width: 100%;
+overflow: hidden;
+padding: 0 80px;
+margin-top: 30px;
+box-sizing: border-box;
+}
+
+.slider-track {
+display: flex;
+gap: 22px;
+transition: transform 0.45s cubic-bezier(.2,.9,.3,1);
+will-change: transform;
+}
+
+.slider-arrow {
+position: absolute;
+top: 50%;
+transform: translateY(-50%);
+background: white;
+width: 55px;
+height: 55px;
+border-radius: 50%;
+box-shadow: 0 6px 18px rgba(0,0,0,0.20);
+display: flex;
+justify-content: center;
+align-items: center;
+cursor: pointer;
+font-size: 28px;
+font-weight: bold;
+z-index: 100;
+color: var(--primary);
+border: 3px solid var(--primary);
+transition: 0.20s;
+}
+
+.slider-arrow:hover { background: var(--primary); color: white; }
+
+.slider-prev { left: 12px; }
+.slider-next { right: 12px; }
+
+/* Changed from [disabled] to include the .disabled class */
+.slider-arrow[disabled], 
+.slider-arrow.disabled {
+  opacity: 0.3 !important;
+  cursor: not-allowed !important;
+  pointer-events: none; /* This stops clicks when the button is greyed out */
+  transform: translateY(-50%) scale(0.95);
+}
+
+.slider-track .project {
+min-width: 30%;
+max-width: 30%;
+box-sizing: border-box;
+}
+
+/* ========== Section Titles ========== */
+.section-title {
+  font-family:'Poppins',sans-serif;
+  font-size:26px;
+  text-align:center;
+  margin: 0 0 28px;
+}
+
+.section-subtitle {
+text-align:center;
+font-size:14px;
+color:var(--muted);
+max-width:520px;
+margin:0 auto 50px;
+}
+
+/* ========== Footer ========== */
+.footer {
+margin-top:40px;
+padding:18px;
+text-align:center;
+color:var(--muted);
+font-size:14px;
+}
+
+/* Modal */
+.modal {
+position:fixed; inset:0; display:none; background:rgba(0,0,0,0.6); align-items:center; justify-content:center; z-index:2000;
+}
+
+.modal img { max-width:90%; max-height:80%; border-radius:10px; }
+
+
+
+
+/* Responsive helpers */
+@media (max-width:992px){
+.hero { flex-direction:column; }
+.hero-left { max-width:100%; text-align:center; }
+}
+
+/* ========== NEW PROJECT CARD DESIGN ========== */
+.project-label {
+font-size: 14px;
+font-weight: 600;
+color: #2563eb;
+text-transform: uppercase;
+letter-spacing: 1px;
+margin-bottom: 8px;
+display: block;
+text-align: left;
+}
+
+.project-grid-new {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 28px;
+margin-top: 40px;
+}
+
+.project-card {
+background: #ffffff;
+border-radius: 14px;
+padding: 18px;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+border: 1px solid #e5e7eb;
+box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+transition: 0.25s ease;
+height: 100%;
+}
+
+.project-card:hover {
+transform: translateY(-6px);
+box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+.project-img-box {
+width: 100%;
+height: 230px;
+border-radius: 12px;
+overflow: hidden;
+border: 1px solid #d1d5db;
+background: #f9fafb;
+margin-bottom: 16px;
+}
+
+.project-img-box img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+
+.project-title {
+font-size: 18px;
+font-weight: 600;
+margin-top: 5px;
+}
+
+.project-desc {
+font-size: 14px;
+color: #6b7280;
+margin-top: 6px;
+margin-bottom: 16px;
+flex-grow: 1;
+}
+
+.project-btn {
+background: #2563eb;
+color: white;
+padding: 10px 18px;
+border-radius: 8px;
+font-weight: 600;
+display: inline-block;
+text-align: center;
+}
+
+.project-footer {
+margin-top: auto;
+width: 100%;
+display: flex;
+justify-content: center;
+align-items: center;
+padding-top: 10px;
+}
+
+/* ========== ABOUT PAGE ========== */
+.about-card {
+background: #ffffff;
+border-radius: 18px;
+padding: 50px;
+margin-top: 40px;
+box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+.about-top {
+display: grid;
+grid-template-columns: 300px 1fr;
+gap: 60px;
+align-items: center;
+}
+
+.about-photo {
+width: 260px;
+height: 260px;
+border-radius: 50%;
+background: linear-gradient(135deg, #2563eb, #60a5fa);
+padding: 6px;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.about-photo img {
+width: 100%;
+height: 100%;
+border-radius: 50%;
+object-fit: cover;
+background: #fff;
+}
+
+.about-name {
+font-size: 26px;
+font-weight: 700;
+margin-bottom: 6px;
+}
+
+.about-role {
+font-size: 14px;
+color: #2563eb;
+font-weight: 500;
+margin-bottom: 16px;
+}
+
+.about-text-area p {
+font-size: 15px;
+line-height: 1.8;
+color: #374151;
+margin-bottom: 14px;
+}
+
+.about-interests {
+margin-top: 40px;
+}
+
+.about-interests h4 {
+font-size: 18px;
+font-weight: 600;
+margin-bottom: 18px;
+}
+
+.interest-grid {
+display: flex;
+flex-wrap: wrap;
+gap: 12px;
+margin-bottom: 20px;
+}
+
+.interest-grid span {
+background: #f1f5f9;
+padding: 10px 16px;
+border-radius: 999px;
+font-size: 14px;
+font-weight: 500;
+color: #1f2937;
+}
+
+.about-goal {
+font-size: 15px;
+line-height: 1.8;
+color: #374151;
+margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+.about-card {
+padding: 30px;
+}
+
+.about-top {
+grid-template-columns: 1fr;
+text-align: center;
+}
+
+.about-photo {
+margin: 0 auto;
+}
+
+.interest-grid {
+justify-content: center;
+}
+}
+
+/* ========== EDUCATION PAGE ========== */
+.section-subtitle {
+text-align: center;
+font-size: 14px;
+color: #6b7280;
+margin-top: -10px;
+margin-bottom: 40px;
+}
+
+.education-timeline {
+position: relative;
+max-width: 750px;
+margin: 0 auto;
+padding-left: 30px;
+}
+
+.education-timeline::before {
+content: "";
+position: absolute;
+left: 12px;
+top: 0;
+width: 2px;
+height: 100%;
+background: #e5e7eb;
+}
+
+.edu-item {
+position: relative;
+margin-bottom: 40px;
+}
+
+.edu-dot {
+position: absolute;
+left: 4px;
+top: 24px;
+width: 16px;
+height: 16px;
+background: #2563eb;
+border-radius: 50%;
+}
+
+.edu-card {
+background: #ffffff;
+padding: 24px 28px;
+border-radius: 14px;
+box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+margin-left: 40px;
+}
+
+.edu-year {
+display: inline-block;
+font-size: 13px;
+font-weight: 600;
+color: #2563eb;
+margin-bottom: 8px;
+}
+
+.edu-card h4 {
+font-size: 18px;
+font-weight: 600;
+margin-bottom: 4px;
+}
+
+.edu-card h5 {
+font-size: 14px;
+font-weight: 500;
+color: #6b7280;
+margin-bottom: 10px;
+}
+
+.edu-card p {
+font-size: 14.5px;
+line-height: 1.7;
+color: #374151;
+}
+
+@media (max-width: 768px) {
+.education-timeline {
+padding-left: 20px;
+}
+
+.edu-card {
+padding: 20px;
+}
+}
+
+.ol-results {
+margin-top: 12px;
+padding-left: 0;
+list-style: none;
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 8px 20px;
+}
+
+.ol-results li {
+font-size: 14px;
+color: #374151;
+line-height: 1.6;
+}
+
+.ol-results strong {
+font-weight: 500;
+}
+
+@media (max-width: 600px) {
+.ol-results {
+grid-template-columns: 1fr;
+}
+}
+
+/* ========== SKILLS PAGE ========== */
+.skills-page {
+  padding-top: 0;
+}
+
+.skills-header {
+text-align: center;
+margin-bottom: 50px;
+}
+
+.skills-heading {
+font-family: 'Poppins', sans-serif;
+font-size: 20px;
+margin-bottom: 18px;
+color: var(--primary);
+}
+
+.skills-section {
+margin-bottom: 60px;
+}
+
+.skills-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 26px;
+}
+
+.skill-card {
+background: #ffffff;
+padding: 26px 22px;
+border-radius: 16px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+transition: 0.25s ease;
+text-align: center;
+}
+
+.skill-card:hover {
+transform: translateY(-6px);
+box-shadow: 0 18px 45px rgba(10,76,255,0.18);
+}
+
+.skill-icon {
+font-size: 28px;
+display: inline-block;
+margin-bottom: 10px;
+}
+
+.skill-card h4 {
+font-size: 17px;
+font-weight: 600;
+margin-bottom: 6px;
+}
+
+.skill-card p {
+font-size: 14px;
+color: var(--muted);
+line-height: 1.6;
+}
+
+.soft-skills-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 20px;
+}
+
+.soft-card {
+background: var(--card);
+padding: 22px;
+border-radius: 14px;
+text-align: center;
+}
+
+.soft-card span {
+font-size: 26px;
+display: block;
+margin-bottom: 8px;
+}
+
+.soft-card h4 {
+font-size: 15px;
+font-weight: 600;
+margin-bottom: 4px;
+}
+
+.soft-card p {
+font-size: 13.5px;
+color: var(--muted);
+}
+
+@media (max-width: 992px) {
+.skills-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+
+.soft-skills-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+}
+
+@media (max-width: 600px) {
+.skills-grid,
+.soft-skills-grid {
+grid-template-columns: 1fr;
+}
+}
+
+/* ===== CONTACT PAGE – HAND-DRAWN STYLE ===== */
+
+.contact-page {
+  padding: 80px 20px 40px;
+}
+
+.contact-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 30px;
+}
+
+.contact-desc {
+  margin-top: 10px;
+  opacity: 0.8;
+  font-size: 14px;
+}
+
+.contact-line {
+  width: 100%;
+  height: 1px;
+  background: #e5e7eb;
+  margin: 40px 0;
+}
+
+.contact-info {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-info h3 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 20px;
+}
+
+.contact-row {
+  margin-bottom: 22px;
+}
+
+.contact-row strong {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.contact-row span {
+  font-size: 14.5px;
+  opacity: 0.9;
+}
+
+.contact-row a {
+  text-decoration: none;
+  color: var(--primary);
+}
+
+.contact-row a:hover {
+  text-decoration: underline;
+}
+
+
+@media (max-width: 900px) {
+.contact-grid {
+grid-template-columns: 1fr;
+}
+}
+
+@media (max-width: 992px) {
+.slider-container { padding: 0 56px; }
+.slider-track .project { min-width: 40%; max-width: 40%; }
+.project-grid, .project-grid-new { grid-template-columns: repeat(2, 1fr); }
+.contact-grid { grid-template-columns: 1fr; }
+
+.nav {
+position:fixed;
+top:70px;
+right:-100%;
+width:250px;
+flex-direction:column;
+background:white;
+padding:20px;
+box-shadow:-2px 0 10px rgba(0,0,0,0.1);
+transition:right .3s;
+height:calc(100vh - 70px);
+}
+
+.nav.open { right:0; }
+.menu-btn { display:block; }
+}
+
+@media (max-width: 680px) {
+.slider-container { padding: 0 20px; }
+.slider-track .project { min-width: 80%; max-width: 80%; }
+.slider-arrow { display:none; }
+}
+
+@media (max-width:600px){
+.project-grid, .project-grid-new { grid-template-columns: 1fr; }
+.form-row { grid-template-columns: 1fr; }
+.hero h1 { font-size: 28px; }
+}
+
+@media (max-width: 992px) {
+.nav {
+position:fixed;
+top:70px;
+right:-100%;
+width:250px;
+flex-direction:column;
+background:white;
+padding:20px;
+box-shadow:-2px 0 10px rgba(0,0,0,0.1);
+transition:right .3s;
+height:calc(100vh - 70px);
+}
+.nav.open { right:0; }
+.menu-btn { display:block; }
+}
+
+
+.site-footer {
+margin-top:90px;
+padding:30px 20px;
+text-align:left;
+font-size:14px;
+color:var(--muted);
+border-top:1px solid rgba(0,0,0,0.06);
+
+}
+
+</style>
+</head>
+<body>
+<script src="assets/js/script.js"></script>
+
+
+<!-- HEADER -->
+<header class="header">
+<div class="brand">Bhagya Sewwandi</div>
+<nav class="nav">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#education">Education</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</nav>
+<div style="display:flex; gap:12px; align-items:center">
+<button class="menu-btn"
+onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+</div>
+</header>
+
+<!-- HOME SECTION -->
+<main class="container" id="home">
+<section class="hero hero--no-image">
+<div class="hero-left">
+<h1>Hello, I'm <span class="name">Bhagya Sewwandi</span></h1>
+<h3 class="hero-subtitle">Aspiring UX Designer & Frontend Developer</h3>
+<p class="lead">
+Designing clean, user-friendly interfaces and building simple, functional front-end experiences.
+Always learning and improving to create meaningful digital products.
+</p>
+<div class="hero-cta">
+<a href="#featured" class="btn btn-primary">View My Work</a>
+<a href="assets/pdf/Bhagya_CV.pdf" target="_blank" class="btn btn-outline">Download CV</a>
+</div>
+</div>
+</section>
+
+<section id="featured">
+<h2 class="section-title">Featured Projects</h2>
+<div class="slider-container">
+<button class="slider-arrow slider-prev" aria-label="Previous project" type="button">‹</button>
+<button class="slider-arrow slider-next" aria-label="Next project" type="button">›</button>
+<div class="slider-track">
+<div class="project">
+<div class="thumb">
+<img src="assets/img/project1-1.png" alt="E-Commerce Website">
+</div>
+<div class="body">
+<h3>E-Commerce Website</h3>
+<p>E-commerce website built with HTML, CSS, JS, PHP, and MySQL.</p>
+</div>
+</div>
+<div class="project">
+<div class="thumb">
+<img src="assets/img/project2-1.png" alt="Leave Management System">
+</div>
+<div class="body">
+<h3>Leave Management System</h3>
+<p>Desktop-based leave management system built using Python and SQL Server.</p>
+</div>
+</div>
+<div class="project">
+<div class="thumb">
+<img src="assets/img/project3-1.png" alt="Database Management System">
+</div>
+<div class="body">
+<h3>Database System</h3>
+<p>DBMS solution with ERD, schema, and SQL implementation.</p>
+</div>
+</div>
+<div class="project">
+<div class="thumb">
+<img src="assets/img/project4-1.png" alt="Eco Tourism Web Design">
+</div>
+<div class="body">
+<h3>Eco-Tourism Web Design</h3>
+<p>A UX/UI website design for eco-tourism built using Figma.</p>
+</div>
+</div>
+<div class="project">
+<div class="thumb">
+<img src="assets/img/project5-1.png" alt="Curior Management System">
+</div>
+<div class="body">
+<h3>Curior Management System</h3>
+<p>Figma-based UI/UX design for a modern Curior Management system.</p>
+</div>
+</div>
+<div class="project">
+<div class="thumb">
+<img src="assets/img/project6-1.png" alt="Smart Wardrobe">
+</div>
+<div class="body">
+<h3>Smart Wardrobe Design</h3>
+<p>A modern smart wardrobe UI/UX concept designed using Figma.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+
+
+
+<!-- ABOUT SECTION -->
+<main class="container" id="about">
+<h2 class="section-title">About Me</h2>
+<section class="about-card">
+<div class="about-top">
+<div class="about-photo">
+<img src="assets/img/profile1.png" alt="Bhagya Sewwandi">
+</div>
+<div class="about-text-area">
+<h3 class="about-name">Hi, I'm Bhagya Sewwandi</h3>
+<p class="about-role">Aspiring UX Designer & Frontend Developer</p>
+<p>
+I'm Bhagya Sewwandi, a motivated and detail-oriented designer with a growing passion for UX design and frontend development.
+With a background in General Computing and hands-on experience using tools like Figma, HTML, CSS, and basic JavaScript,
+I enjoy turning ideas into well-structured layouts and functional interfaces.
+</p>
+<p>
+I pay strong attention to detail, work hard, and always push myself to complete every project with the highest quality possible.
+Building my first website and creating my first full UI project showed me how much I enjoy visual design, workflows,
+and improving user journeys.
+</p>
+</div>
+</div>
+<div class="about-interests">
+<h4>Areas I'm interested in</h4>
+<div class="interest-grid">
+<span>UI & UX Design</span>
+<span>Dashboard & System Interfaces</span>
+<span>Prototyping & Usability</span>
+<span>Frontend Development Basics</span>
+</div>
+<p class="about-goal">
+My goal is to grow into a professional UX Designer or Frontend Developer and contribute to a modern, reputable tech team
+where I can continue learning and building meaningful digital experiences.
+</p>
+</div>
+</section>
+</main>
+
+
+
+<!-- EDUCATION SECTION -->
+<main class="container" id="education">
+<h2 class="section-title">Education</h2>
+<p class="section-subtitle">Academic background and qualifications</p>
+<section class="education-timeline">
+<div class="edu-item">
+<span class="edu-dot"></span>
+<div class="edu-card">
+<span class="edu-year">2024 - 2026</span>
+<h4>HND in General Computing</h4>
+<h5>Esoft Metro College</h5>
+<p>Relevant coursework includes programming, databases, UX/UI, networking, and system development.</p>
+</div>
+</div>
+<div class="edu-item">
+<span class="edu-dot"></span>
+<div class="edu-card">
+<span class="edu-year">2024</span>
+<h4>Diploma in Information Technology</h4>
+<h5>Esoft Metro College</h5>
+<p>Focused on IT fundamentals, software tools, and applied projects.</p>
+</div>
+</div>
+<div class="edu-item">
+<span class="edu-dot"></span>
+<div class="edu-card">
+<span class="edu-year">2024</span>
+<h4>Advanced Diploma in English</h4>
+<h5>Beeline Campus</h5>
+<p>Grade A - improved professional English and communication skills.</p>
+</div>
+</div>
+<div class="edu-item">
+<span class="edu-dot"></span>
+<div class="edu-card">
+<span class="edu-year">2018</span>
+<h4>G.C.E Ordinary Level</h4>
+<h5>G/Yatagala Madaya Maha Vidyalaya</h5>
+<ul class="ol-results">
+<li><strong>Language & Literature (Sinhala)</strong> - A</li>
+<li><strong>Buddhism</strong> - A</li>
+<li><strong>Health & Physical Education</strong> - A</li>
+<li><strong>Mathematics</strong> - B</li>
+<li><strong>Science</strong> - B</li>
+<li><strong>Business & Accounting</strong> - B</li>
+<li><strong>History</strong> - B</li>
+<li><strong>Sinhala Literature</strong> - B</li>
+<li><strong>English</strong> - C</li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+
+
+<!-- SKILLS SECTION -->
+<main class="container skills-page" id="skills">
+
+  <!-- PAGE HEADER -->
+  <div class="skills-header">
+    <h2 class="section-title">Skills</h2>
+    <p class="section-subtitle">
+      Technologies & abilities I use to build digital solutions
+    </p>
+  </div>
+
+  <!-- TECHNICAL SKILLS -->
+  <section class="skills-section">
+    <h3 class="skills-heading">Technical Skills</h3>
+
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <span class="skill-icon">🎨</span>
+        <h4>Figma</h4>
+        <p>UI/UX design, prototyping, wireframing</p>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">🌐</span>
+        <h4>HTML</h4>
+        <p>Basic structure and semantic HTML</p>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">🎯</span>
+        <h4>CSS</h4>
+        <p>Styling, responsive layouts, grids</p>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">⚙️</span>
+        <h4>JavaScript</h4>
+        <p>Front-end interactions (basic)</p>
+      </div>
+
+      <div class="skill-card">`
+        <span class="skill-icon">🗄️</span>
+        <h4>PHP & MySQL</h4>
+        <p>Simple backend and database operations</p>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">📊</span>
+        <h4>Power BI</h4>
+        <p>Data analysis and visualisation</p>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">🔌</span>
+        <h4>Node-RED</h4>
+        <p>IoT flow-based programming</p>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">🌐</span>
+        <h4>Packet Tracer</h4>
+        <p>Network simulations and lab practice</p>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">💻</span>
+        <h4>Visual Studio</h4>
+        <p>C# desktop application development tools</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SOFT SKILLS -->
+  <section class="skills-section soft-skills">
+    <h3 class="skills-heading">Soft Skills</h3>
+
+    <div class="soft-skills-grid">
+
+      <div class="soft-card">
+        <span>🗣️</span>
+        <h4>Communication</h4>
+        <p>Clear and polite in Sinhala & English</p>
+      </div>
+
+      <div class="soft-card">
+        <span>🤝</span>
+        <h4>Teamwork</h4>
+        <p>Works well in group projects</p>
+      </div>
+
+      <div class="soft-card">
+        <span>🧠</span>
+        <h4>Decision Making</h4>
+        <p>Responsible and practical choices</p>
+      </div>
+
+      <div class="soft-card">
+        <span>🔥</span>
+        <h4>Self-Motivation</h4>
+        <p>Fast learner and hardworking</p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+
+<!-- PROJECTS SECTION -->
+<main class="container" id="projects">
+
+  <h5 class="section-title">My Projects</h5>
+  <p class="section-subtitle">A collection of projects that demonstrate my skills in development and design.</p>
+
+  <div class="project-grid project-grid-new">
+
+    <!-- Project 01 -->
+    <div class="project-card">
+      <span class="project-label">Project 01</span>
+      <div class="project-img-box">
+        <img src="assets/img/project1-1.png" alt="">
+      </div>
+      <h3 class="project-title">E-Commerce Website</h3>
+      <p class="project-desc">
+        A full-stack e-commerce website for online clothing sales with admin management.
+      </p>
+      <div class="project-footer">
+        <a class="btn project-btn" href="projects/project1.html">
+          View Details
+        </a>
+      </div>
+    </div>
+
+    <!-- Project 02 -->
+    <div class="project-card">
+      <span class="project-label">Project 02</span>
+      <div class="project-img-box">
+        <img src="assets/img/project2-1.png" alt="">
+      </div>
+      <h3 class="project-title">Leave Management System</h3>
+      <p class="project-desc">A desktop-based leave management system for a sample company.</p>
+      <div class="project-footer">
+        <a class="btn project-btn" href="projects/project2.html">
+          View Details
+        </a>
+      </div>
+    </div>
+
+    <!-- Project 03 -->
+    <div class="project-card">
+      <span class="project-label">Project 03</span>
+      <div class="project-img-box">
+        <img src="assets/img/project3-1.png" alt="">
+      </div>
+      <h3 class="project-title">Database Management System</h3>
+      <p class="project-desc">A scenario-based database management system.</p>
+      <div class="project-footer">
+        <a class="btn project-btn" href="projects/project3.html">
+          View Details
+        </a>
+      </div>
+    </div>
+
+    <!-- Project 04 -->
+    <div class="project-card">
+      <span class="project-label">Project 04</span>
+      <div class="project-img-box">
+        <img src="assets/img/project4-1.png" alt="">
+      </div>
+      <h3 class="project-title">Eco-Tourism Cloud Platform</h3>
+      <p class="project-desc">
+        A user-centered website design promoting eco-friendly tourism experiences.
+      </p>
+      <div class="project-footer">
+        <a class="btn project-btn" href="projects/project4.html">
+          View Details
+        </a>
+      </div>
+    </div>
+
+    <!-- Project 05 -->
+    <div class="project-card">
+      <span class="project-label">Project 05</span>
+      <div class="project-img-box">
+        <img src="assets/img/project5-1.png" alt="">
+      </div>
+      <h3 class="project-title">Courier Management System</h3>
+      <p class="project-desc">
+        A web-based courier management system dashboard design.
+      </p>
+      <div class="project-footer">
+        <a class="btn project-btn" href="projects/project5.html">
+          View Details
+        </a>
+      </div>
+    </div>
+
+    <!-- Project 06 -->
+    <div class="project-card">
+      <span class="project-label">Project 06</span>
+      <div class="project-img-box">
+        <img src="assets/img/project6-1.png" alt="">
+      </div>
+      <h3 class="project-title">Smart Wardrobe Mobile App</h3>
+      <p class="project-desc">
+        Mobile-first UI concept for wardrobe organization.
+      </p>
+      <div class="project-footer">
+        <a class="btn project-btn" href="projects/project6.html">
+          View Details
+        </a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- CONTACT SECTION -->
+<main class="container contact-page" id="contact">
+
+  <!-- HEADER -->
+  <div class="contact-header">
+    <h2 class="section-title">Get in Touch</h2>
+    <p class="section-subtitle">
+      Available for internships, junior positions, and creative collaborations.
+    </p>
+    <div class="contact-divider"></div>
+  </div>
+
+  <!-- CONTACT CARD -->
+  <div class="contact-card">
+
+    <h3 class="contact-card-title">Contact Information</h3>
+
+    <div class="contact-row">
+      <span class="contact-icon">
+        <img src="assets/icons/location.png" alt="Location icon">
+      </span>
+      <div class="contact-details">
+        <strong>Location</strong>
+        <span>Kalutara, Sri Lanka</span>
+      </div>
+    </div>
+
+    <div class="contact-row">
+      <span class="contact-icon">
+        <img src="assets/icons/whatsapp.jpg" alt="WhatsApp icon">
+      </span>
+      <div class="contact-details">
+        <strong>WhatsApp</strong>
+        <span>
+          <a href="https://wa.me/94740916463" target="_blank">
+            074 091 6463
+          </a>
+        </span>
+      </div>
+    </div>
+
+    <div class="contact-row">
+      <span class="contact-icon">
+        <img src="assets/icons/email.png" alt="Email icon">
+      </span>
+      <div class="contact-details">
+        <strong>Email</strong>
+        <span>
+          <a href="mailto:bhaggisew@gmail.com">bhaggisew@gmail.com</a>
+        </span>
+      </div>
+    </div>
+
+    <div class="contact-row">
+      <span class="contact-icon">
+        <img src="assets/icons/linkdin.png" alt="LinkedIn icon">
+      </span>
+      <div class="contact-details">
+        <strong>LinkedIn</strong>
+        <span>
+          <a href="https://www.linkedin.com/in/bhagya-sewwandi-164466382" target="_blank">
+            linkedin.com/in/bhagya-sewwandi
+          </a>
+        </span>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<!-- STYLES -->
+<style>
+  .contact-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .section-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+    color: #555;
+    margin-top: 0.5rem;
+  }
+
+  .contact-divider {
+    width: 60px;
+    height: 3px;
+    background-color: #2563eb; /* Green accent */
+    margin: 1rem auto 0;
+    border-radius: 2px;
+  }
+
+  .contact-card {
+    max-width: 500px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  }
+
+  .contact-card-title {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #333;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.2rem;
+  }
+
+  .contact-icon {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+    color: #4CAF50;
+    flex-shrink: 0;
+  }
+
+  .contact-details strong {
+    display: block;
+    font-weight: 600;
+    color: #333;
+  }
+
+  .contact-details span {
+    display: block;
+    font-weight: 400;
+    color: #555;
+    margin-top: 2px;
+  }
+
+  .contact-details a {
+    color: #2563eb;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .contact-details a:hover {
+    text-decoration: underline;
+    color: #2563eb;
+  }
+
+.contact-icon img{
+  width:30px;
+  height:30px;
+  object-fit:contain;
+}
+
+
+  @media (max-width: 600px) {
+    .contact-card {
+      padding: 1.5rem;
+    }
+    .contact-icon {
+      font-size: 1.3rem;
+      margin-right: 0.8rem;
+    }
+  }
+</style>
+
+
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  © All rights reserved | Designed and developed by Bhagya Sewwandi
+</footer>
+
+
